@@ -1,0 +1,556 @@
+/* ═══════════════════════════════════════════
+   GLOBAL STYLES — PREMIUM PORTFOLIO
+   Design System: Warm Minimal
+   ═══════════════════════════════════════════ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Design Tokens ─── */
+:root {
+  --bg: #F6F2EC;
+  --bg-card: #EDE9E1;
+  --bg-deep: #E4DFD5;
+  --bg-glass: rgba(253, 250, 246, 0.65);
+  --text: #1A1714;
+  --text-muted: #8A7F74;
+  --accent: #C4874A;
+  --accent-light: #E8C89A;
+  --accent-dark: #A06830;
+  --charcoal: #2C2825;
+  --cream: #FDFAF6;
+  --border: rgba(196, 135, 74, 0.15);
+  --shadow-sm: 0 2px 12px rgba(44, 40, 37, 0.07);
+  --shadow-md: 0 8px 32px rgba(44, 40, 37, 0.10);
+  --shadow-lg: 0 20px 60px rgba(44, 40, 37, 0.14);
+  --radius: 16px;
+  --radius-lg: 24px;
+}
+
+/* ─── Base Reset ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Epilogue', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Custom Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-dark);
+}
+
+/* ─── Typography Base ─── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+/* ─── Selection ─── */
+::selection {
+  background: var(--accent-light);
+  color: var(--charcoal);
+}
+
+/* ─── Custom Cursor (desktop only) ─── */
+@media (hover: hover) and (pointer: fine) {
+  body { cursor: none; }
+  a, button { cursor: none; }
+}
+
+/* ─── Cursor Elements ─── */
+.cursor-dot {
+  position: fixed;
+  top: 0; left: 0;
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, background 0.2s;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s, border-color 0.3s, opacity 0.3s;
+  opacity: 0.7;
+}
+
+.cursor-ring.is-hovering {
+  width: 56px;
+  height: 56px;
+  border-color: var(--accent-dark);
+  opacity: 1;
+  background: rgba(196, 135, 74, 0.08);
+}
+
+.cursor-ring.is-text {
+  width: 3px;
+  height: 28px;
+  border-radius: 2px;
+  border: none;
+  background: var(--accent);
+}
+
+/* ─── Scroll Progress ─── */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-dark), var(--accent), var(--accent-light));
+  z-index: 9997;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* ─── Glass Panel ─── */
+.glass {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+}
+
+/* ─── Section Container ─── */
+.section-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ─── Section Labels ─── */
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ─── Reveal Animation Classes ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+/* ─── Gradient Text ─── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 50%, var(--accent-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Animated Blobs ─── */
+@keyframes blob-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(20px, -20px) scale(1.03); }
+  66% { transform: translate(-15px, 15px) scale(0.97); }
+}
+
+@keyframes blob-float-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-25px, 20px) scale(1.05); }
+  66% { transform: translate(20px, -15px) scale(0.95); }
+}
+
+.blob {
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  filter: blur(60px);
+  animation: blob-float 12s ease-in-out infinite;
+}
+
+.blob-2 {
+  border-radius: 40% 60% 70% 30% / 40% 70% 30% 60%;
+  filter: blur(80px);
+  animation: blob-float-2 15s ease-in-out infinite;
+}
+
+/* ─── Ticker Animation ─── */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-track {
+  animation: ticker 30s linear infinite;
+  white-space: nowrap;
+  display: flex;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* ─── Skill Bar ─── */
+.skill-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+  border-radius: 4px;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Timeline ─── */
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-light));
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+.timeline-node {
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--accent-light), 0 0 0 8px rgba(196, 135, 74, 0.1);
+}
+
+/* ─── Project Card ─── */
+.project-card {
+  transform-style: preserve-3d;
+  transform: perspective(1000px);
+  transition: box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.project-card-inner {
+  transform-style: preserve-3d;
+}
+
+/* ─── Magnetic Button ─── */
+.magnetic-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: color 0.3s;
+}
+
+.magnetic-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 0;
+}
+
+.magnetic-btn:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.magnetic-btn span {
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Code Block ─── */
+.code-block {
+  background: var(--charcoal);
+  border-radius: var(--radius);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: #C8B99A;
+  overflow: hidden;
+}
+
+.code-line-number {
+  color: #5C5249;
+  user-select: none;
+  min-width: 2rem;
+  display: inline-block;
+}
+
+.code-keyword { color: #E0976A; }
+.code-string { color: #A8C6A8; }
+.code-comment { color: #5C5249; font-style: italic; }
+.code-function { color: #C4A882; }
+.code-var { color: #B8D4E8; }
+
+/* ─── Form Inputs ─── */
+.floating-input-wrapper {
+  position: relative;
+}
+
+.floating-input {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.25rem 0.75rem;
+  font-family: 'Epilogue', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.floating-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(196, 135, 74, 0.1);
+}
+
+.floating-label {
+  position: absolute;
+  left: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: top 0.25s, font-size 0.25s, color 0.25s;
+}
+
+.floating-input:focus ~ .floating-label,
+.floating-input:not(:placeholder-shown) ~ .floating-label {
+  top: 0.75rem;
+  font-size: 0.7rem;
+  color: var(--accent);
+  transform: translateY(0);
+}
+
+.floating-textarea {
+  resize: vertical;
+  min-height: 140px;
+  padding: 1.25rem;
+}
+
+.floating-textarea ~ .floating-label {
+  top: 1.25rem;
+  transform: translateY(0);
+}
+
+.floating-textarea:focus ~ .floating-label,
+.floating-textarea:not(:placeholder-shown) ~ .floating-label {
+  top: 0.5rem;
+  font-size: 0.7rem;
+  color: var(--accent);
+}
+
+/* ─── Nav ─── */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* ─── Horizontal scroll hidden scrollbar ─── */
+.horizontal-container {
+  will-change: transform;
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Mobile adjustments ─── */
+@media (max-width: 768px) {
+  .cursor-dot, .cursor-ring { display: none; }
+  body { cursor: auto; }
+  a, button { cursor: auto; }
+  .section-container { padding: 0 1.25rem; }
+}
+
+/* ═══════════════════════════════════════════
+   EXTENDED ANIMATION KEYFRAMES
+   ═══════════════════════════════════════════ */
+
+/* Orbiting dot around image ring */
+@keyframes orbit {
+  0%   { transform: rotate(0deg)   translateX(190px) rotate(0deg);   }
+  100% { transform: rotate(360deg) translateX(190px) rotate(-360deg); }
+}
+
+/* Shimmer sweep across cards */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+.shimmer-card {
+  background: linear-gradient(105deg,
+    transparent   0%,
+    transparent  40%,
+    rgba(196,135,74,0.07) 50%,
+    transparent  60%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+}
+.shimmer-card:hover {
+  animation: shimmer 0.8s ease-in-out;
+}
+
+/* Spin utility (GSAP overrides this for scroll-linked) */
+@keyframes spin-slow {
+  from { transform: rotate(0deg);   }
+  to   { transform: rotate(360deg); }
+}
+
+/* Pulse glow for status dots */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0   rgba(76,175,80, 0.4); }
+  50%       { box-shadow: 0 0 0 8px rgba(76,175,80, 0);   }
+}
+.pulse-dot {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Scale bounce for nodes */
+@keyframes node-pop {
+  0%   { transform: scale(0); }
+  60%  { transform: scale(1.25); }
+  80%  { transform: scale(0.9);  }
+  100% { transform: scale(1);    }
+}
+
+/* Horizontal marquee text (used in contact bg) */
+@keyframes marquee-slow {
+  0%   { transform: translateX(0);    }
+  100% { transform: translateX(-50%); }
+}
+
+/* Draw line (backup for browsers without GSAP scrub) */
+@keyframes draw-line {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+/* Float for the "scroll" indicator */
+@keyframes scroll-bob {
+  0%, 100% { transform: translateY(0)   translateX(-50%); }
+  50%       { transform: translateY(8px) translateX(-50%); }
+}
+
+/* ─── Tilt card 3D depth ─── */
+.project-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* ─── Particle twinkle ─── */
+@keyframes twinkle {
+  0%, 100% { opacity: var(--tw-opacity, 0.3); transform: scale(1);    }
+  50%       { opacity: 0.7;                   transform: scale(1.5);  }
+}
+
+/* ─── Gradient text animation ─── */
+@keyframes gradient-shift {
+  0%   { background-position: 0%   50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0%   50%; }
+}
+
+.animated-gradient-text {
+  background: linear-gradient(270deg, var(--accent-dark), var(--accent), var(--accent-light), var(--accent));
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 4s ease infinite;
+}
+
+/* ─── Wobble for floating badges ─── */
+@keyframes wobble {
+  0%,100% { transform: rotate(-1deg) translateY(0px);  }
+  25%      { transform: rotate(1deg)  translateY(-4px); }
+  75%      { transform: rotate(-0.5deg) translateY(2px); }
+}
+
+.wobble-float {
+  animation: wobble 5s ease-in-out infinite;
+}
+
+/* ─── Scroll progress fill glow ─── */
+.scroll-progress-bar::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -1px;
+  width: 20px;
+  height: 4px;
+  background: var(--accent-light);
+  border-radius: 2px;
+  filter: blur(3px);
+}
